@@ -1,12 +1,12 @@
-export function bindEvent (func) {
+export function bindEvent (getWeatherData, switchBtnFunc) {
     const searchBtn = document.getElementById("locationFormBtn");
     searchBtn.addEventListener("click", async (e) => {
         const locationInput = document.getElementById("locationInput");
-        loadData( await func(locationInput.value.trim()));
+        loadData( await getWeatherData(locationInput.value.trim()), switchBtnFunc);
         locationInput.value = "";
     });
 }
-export function loadData (data) {
+export function loadData (data, switchBtnFunc) {
     const container = document.getElementById("display");
     const locationDiv = document.createElement("div");
     const tempDiv = document.createElement("div");
@@ -14,6 +14,9 @@ export function loadData (data) {
     const tempMaxDiv = document.createElement("div");
     const uvIndexDiv = document.createElement("div");
     const conditionsDiv = document.createElement("div");
+    const switchBtn = document.createElement("button");
+    switchBtn.id = "switch-btn";
+    switchBtn.textContent = "Switch";
     container.textContent = "";
     locationDiv.textContent = `Location: ${data.location}`;
     tempDiv.textContent = `Temperature: ${data.temp}`;
@@ -21,8 +24,9 @@ export function loadData (data) {
     tempMaxDiv.textContent = `Max Temperature: ${data.tempMax}`;
     uvIndexDiv.textContent = `UV Index: ${data.uvIndex}`;
     conditionsDiv.textContent = `Conditions: ${data.conditions}`;
-    const divs = [locationDiv, tempDiv, tempMinDiv, tempMaxDiv, uvIndexDiv, conditionsDiv];
+    const divs = [locationDiv, tempDiv, tempMinDiv, tempMaxDiv, uvIndexDiv, conditionsDiv, switchBtn];
     divs.forEach((div) => {
         container.appendChild(div);
     });
+    switchBtn.addEventListener("click", () => switchBtnFunc(data));
 }

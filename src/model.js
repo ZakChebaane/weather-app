@@ -4,7 +4,6 @@ const URL = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/s
 export async function getWeatherData (location) {
     try {
         const response = await fetch(`${URL}${location}/?key=${APIKey}`);
-        //console.log(await response.json());
         return (processWeatherData(await response.json(), location));
     } catch (error) {
         console.error(error);
@@ -20,6 +19,21 @@ function processWeatherData (data, location) {
         "uvIndex": todayData.uvindex,
         "conditions": todayData.conditions,
     };
-    // console.log(weatherData);
     return weatherData;
+}
+export function convertTemp (data, isFahrenheit) {
+    let temp = data.temp;
+    let minTemp = data.tempmin;
+    let maxTemp = data.tempmax;
+    if (isFahrenheit) {
+        temp -= 32;
+        temp /= 1.8;
+    } else if (!isFahrenheit) {
+        temp += 32;
+        temp *= 1.8;
+    }
+    data.temp = temp;
+    data.tempmin = minTemp;
+    data.tempmax = maxTemp;
+    return data;
 }
