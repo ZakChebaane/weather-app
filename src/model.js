@@ -25,22 +25,27 @@ function processWeatherData (data, location) {
 }
 export function convertTemp (data) {
     let temp = data.temp;
-    let minTemp = data.tempmin;
-    let maxTemp = data.tempmax;
+    let minTemp = data.tempMin;
+    let maxTemp = data.tempMax;
+    let temps = [temp, minTemp, maxTemp];
     if (data.isFahrenheit) {
-        temp -= 32;
-        temp /= 1.8;
-        temp = Math.round(temp * 10) / 10;
+        for (let i = 0; i < temps.length; i++) {
+            temps[i] -= 32;
+            temps[i] /= 1.8;
+            temps[i] = Math.round(temps[i] * 10) / 10;
+        }
     } else if (data.isFahrenheit === false) {
-        temp *= 1.8;
-        temp += 32;
-        temp = Math.round(temp * 10) / 10;
+        for (let i = 0; i < temps.length; i++) {
+            temps[i] *= 1.8;
+            temps[i] += 32;
+            temps[i] = Math.round(temps[i] * 10) / 10;
+        };
     } else {
         console.error("isFahrenheit is neither True or False");
     }
-    data.temp = temp;
-    data.tempmin = minTemp;
-    data.tempmax = maxTemp;
+    data.temp = temps[0];
+    data.tempMin = temps[1];
+    data.tempMax = temps[2];
     data.isFahrenheit = !data.isFahrenheit;
     return data;
 }
