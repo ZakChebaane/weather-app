@@ -16,12 +16,12 @@ export function loadData (data, switchBtnFunc) {
     const conditionsDiv = document.createElement("div");
     const switchBtn = document.createElement("button");
     switchBtn.id = "switch-btn";
-    switchBtn.textContent = "Switch";
+    switchBtn.textContent = `${data.isFahrenheit ? "°C" : "°F"}`;
     container.textContent = "";
     locationDiv.textContent = `Location: ${data.location}`;
-    tempDiv.textContent = `Temperature: ${data.temp}`;
-    tempMinDiv.textContent = `Min Temperature: ${data.tempMin}`;
-    tempMaxDiv.textContent = `Max Temperature: ${data.tempMax}`;
+    tempDiv.textContent = `Temperature: ${data.temp}${data.isFahrenheit ? "°F" : "°C"}`;
+    tempMinDiv.textContent = `Min Temperature: ${data.tempMin}${data.isFahrenheit ? "°F" : "°C"}`;
+    tempMaxDiv.textContent = `Max Temperature: ${data.tempMax}${data.isFahrenheit ? "°F" : "°C"}`;
     uvIndexDiv.textContent = `UV Index: ${data.uvIndex}`;
     conditionsDiv.textContent = `Conditions: ${data.conditions}`;
     const divs = [locationDiv, tempDiv, tempMinDiv, tempMaxDiv, uvIndexDiv, conditionsDiv, switchBtn];
