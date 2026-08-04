@@ -1,15 +1,15 @@
 const APIKey = "MDBETHJS3D2TVQQCV6B362Y46";
 const URL = "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/";
 
-export async function getWeatherData (location, isFahrenheit) {
+export async function getWeatherData (location) {
     try {
         const response = await fetch(`${URL}${location}/?key=${APIKey}`);
-        return (processWeatherData(await response.json(), location, isFahrenheit));
+        return (processWeatherData(await response.json(), location));
     } catch (error) {
         console.error(error);
     }
 }
-function processWeatherData (data, location, isFahrenheit) {
+function processWeatherData (data, location) {
     const todayData = data.days[0];
     const weatherData = {
         "location": location,
@@ -23,26 +23,24 @@ function processWeatherData (data, location, isFahrenheit) {
     // TODO: this is only run when you press the search button, you need to make it update isFahrenheit when you press the switch button
     return weatherData;
 }
-export function convertTemp (data, isFahrenheit) {
+export function convertTemp (data) {
     let temp = data.temp;
     let minTemp = data.tempmin;
     let maxTemp = data.tempmax;
-    if (isFahrenheit) {
+    if (data.isFahrenheit) {
         temp -= 32;
         temp /= 1.8;
         temp = Math.round(temp * 10) / 10;
-        console.log(isFahrenheit)
-    } else if (isFahrenheit === false) {
-        temp += 32;
+    } else if (data.isFahrenheit === false) {
         temp *= 1.8;
+        temp += 32;
         temp = Math.round(temp * 10) / 10;
-        console.log(isFahrenheit)
     } else {
         console.error("isFahrenheit is neither True or False");
     }
     data.temp = temp;
     data.tempmin = minTemp;
     data.tempmax = maxTemp;
-    data.isFahrenheit = !isFahrenheit;
+    data.isFahrenheit = !data.isFahrenheit;
     return data;
 }

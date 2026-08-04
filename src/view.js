@@ -1,12 +1,12 @@
-export function bindEvent (getWeatherData, switchBtnFunc, isFahrenheit) {
+export function bindEvent (getWeatherData, switchBtnFunc) {
     const searchBtn = document.getElementById("locationFormBtn");
     searchBtn.addEventListener("click", async (e) => {
         const locationInput = document.getElementById("locationInput");
-        loadData( await getWeatherData(locationInput.value.trim(), isFahrenheit), switchBtnFunc, isFahrenheit);
+        loadData( await getWeatherData(locationInput.value.trim()), switchBtnFunc);
         locationInput.value = "";
     });
 }
-export function loadData (data, switchBtnFunc, isFahrenheit) {
+export function loadData (data, switchBtnFunc) {
     const container = document.getElementById("display");
     const locationDiv = document.createElement("div");
     const tempDiv = document.createElement("div");
@@ -28,5 +28,5 @@ export function loadData (data, switchBtnFunc, isFahrenheit) {
     divs.forEach((div) => {
         container.appendChild(div);
     });
-    switchBtn.addEventListener("click", () => switchBtnFunc(data, isFahrenheit));
+    switchBtn.addEventListener("click", () => switchBtnFunc(data));
 }
